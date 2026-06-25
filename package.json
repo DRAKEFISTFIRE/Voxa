@@ -1,0 +1,25 @@
+{
+  "name": "deutsch_boost-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "aniol",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DRAKEFISTFIRE/Voxa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DRAKEFISTFIRE/Voxa/issues"
+  },
+  "homepage": "https://github.com/DRAKEFISTFIRE/Voxa#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongodb": "^7.3.0",
+    "mongoose": "^9.7.2"
+  }
+}
