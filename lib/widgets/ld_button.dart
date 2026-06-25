@@ -2,101 +2,68 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
-class LdButton extends StatefulWidget {
-  final String label;
-  final VoidCallback? onPressed;
-  final bool loading;
-  final bool secondary;
-
+/// LdButton — botón primario y secundario de LinguaDark.
+class LdButton extends StatelessWidget {
   const LdButton({
     super.key,
     required this.label,
-    this.onPressed,
-    this.loading = false,
+    required this.onPressed,
     this.secondary = false,
+    this.loading = false,
   });
 
-  @override
-  State<LdButton> createState() => _LdButtonState();
-}
-
-class _LdButtonState extends State<LdButton> with SingleTickerProviderStateMixin {
-  late AnimationController _ctrl;
-  late Animation<double> _scale;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 80));
-    _scale = Tween(begin: 1.0, end: 0.96).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
+  final String label;
+  final VoidCallback? onPressed;
+  final bool secondary;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => _ctrl.forward(),
-      onTapUp: (_) => _ctrl.reverse(),
-      onTapCancel: () => _ctrl.reverse(),
-      onTap: widget.loading ? null : widget.onPressed,
-      child: ScaleTransition(
-        scale: _scale,
-        child: widget.secondary ? _buildSecondary() : _buildPrimary(),
-      ),
-    );
-  }
-
-  Widget _buildPrimary() {
-    return Container(
-      width: double.infinity,
-      height: 56,
-      decoration: BoxDecoration(
-        color: AppColors.amber,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [
-          BoxShadow(color: AppColors.amber.withOpacity(0.35), blurRadius: 20, offset: const Offset(0, 6)),
-        ],
-      ),
-      child: Center(
-        child: widget.loading
-            ? const SizedBox(
-                width: 22, height: 22,
-                child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.bgPrimary),
-              )
-            : Text(
-                widget.label,
-                style: GoogleFonts.spaceGrotesk(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.bgPrimary,
-                  letterSpacing: 0.5,
-                ),
-              ),
-      ),
-    );
-  }
-
-  Widget _buildSecondary() {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: 52,
-      decoration: BoxDecoration(
-        color: Colors.transparent,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.border, width: 1.5),
-      ),
-      child: Center(
-        child: Text(
-          widget.label,
-          style: GoogleFonts.spaceGrotesk(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textSecondary,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        decoration: BoxDecoration(
+          color: secondary ? Colors.transparent : AppColors.amber,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: secondary ? AppColors.border : AppColors.amber,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: loading ? null : onPressed,
+            splashColor: secondary
+                ? AppColors.amber.withOpacity(0.1)
+                : AppColors.bgPrimary.withOpacity(0.15),
+            child: Center(
+              child: loading
+                  ? SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation(
+                          secondary ? AppColors.amber : AppColors.bgPrimary,
+                        ),
+                      ),
+                    )
+                  : Text(
+                      label,
+                      style: GoogleFonts.spaceGrotesk(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: secondary
+                            ? AppColors.textSecondary
+                            : AppColors.bgPrimary,
+                        letterSpacing: 1,
+                      ),
+                    ),
+            ),
           ),
         ),
       ),
